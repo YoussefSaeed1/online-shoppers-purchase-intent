@@ -1,0 +1,342 @@
+{
+  "shape": [
+    12330,
+    18
+  ],
+  "missing_cells": 0,
+  "duplicate_rows": 125,
+  "csv_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+  "target_counts": {
+    "False": 10422,
+    "True": 1908
+  },
+  "train_size": 9864,
+  "test_size": 2466,
+  "test_purchases": 382,
+  "train_purchases": 1526,
+  "exact_test_overlap_rows": 29,
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2"
+  },
+  "python": "3.14.0",
+  "preferred_by_cv": "Decision Tree",
+  "best_parameters": {
+    "KNN": {
+      "n_neighbors": 3
+    },
+    "Decision Tree": {
+      "max_depth": 5,
+      "min_samples_leaf": 20
+    }
+  },
+  "metrics": [
+    {
+      "Model": "KNN",
+      "CV_F1": 0.4893824194247641,
+      "CV_SD": 0.01556723026461772,
+      "Accuracy": 0.8617193836171938,
+      "Precision": 0.5791505791505791,
+      "Recall": 0.39267015706806285,
+      "F1": 0.46801872074882994,
+      "ROC_AUC": 0.7317331752268593
+    },
+    {
+      "Model": "Decision Tree",
+      "CV_F1": 0.6463689646521406,
+      "CV_SD": 0.03196385569677946,
+      "Accuracy": 0.8994322789943228,
+      "Precision": 0.710691823899371,
+      "Recall": 0.5916230366492147,
+      "F1": 0.6457142857142857,
+      "ROC_AUC": 0.9177653726723679
+    }
+  ],
+  "confusion_matrices": {
+    "KNN": [
+      [
+        1975,
+        109
+      ],
+      [
+        232,
+        150
+      ]
+    ],
+    "Decision Tree": [
+      [
+        1992,
+        92
+      ],
+      [
+        156,
+        226
+      ]
+    ]
+  },
+  "tree_depth": 5,
+  "tree_leaves": 31,
+  "feature_importance": {
+    "PageValues": 0.7874372817732064,
+    "BounceRates": 0.07473160309719927,
+    "Month": 0.046858280844659754,
+    "ProductRelated_Duration": 0.03351699305002535,
+    "Administrative": 0.02330355555013684,
+    "ProductRelated": 0.012862239606862782,
+    "ExitRates": 0.010181689456950947,
+    "Administrative_Duration": 0.006822189719297755,
+    "OperatingSystems": 0.0020565963796708242,
+    "VisitorType": 0.0011181513163693293,
+    "Region": 0.0011114192056207969,
+    "Informational_Duration": 0.0,
+    "Informational": 0.0,
+    "SpecialDay": 0.0,
+    "Browser": 0.0,
+    "TrafficType": 0.0,
+    "Weekend": 0.0
+  },
+  "visitor_conversion": [
+    {
+      "VisitorType": "New_Visitor",
+      "mean": 0.24721603563474387,
+      "size": 1347,
+      "sum": 333
+    },
+    {
+      "VisitorType": "Other",
+      "mean": 0.17567567567567569,
+      "size": 74,
+      "sum": 13
+    },
+    {
+      "VisitorType": "Returning_Visitor",
+      "mean": 0.13976074854909393,
+      "size": 8443,
+      "sum": 1180
+    }
+  ],
+  "month_conversion": [
+    {
+      "Month": "Feb",
+      "mean": 0.0136986301369863,
+      "size": 146,
+      "sum": 2
+    },
+    {
+      "Month": "Mar",
+      "mean": 0.1033810143042913,
+      "size": 1538,
+      "sum": 159
+    },
+    {
+      "Month": "May",
+      "mean": 0.10802811690714022,
+      "size": 2703,
+      "sum": 292
+    },
+    {
+      "Month": "June",
+      "mean": 0.10087719298245613,
+      "size": 228,
+      "sum": 23
+    },
+    {
+      "Month": "Jul",
+      "mean": 0.13372093023255813,
+      "size": 344,
+      "sum": 46
+    },
+    {
+      "Month": "Aug",
+      "mean": 0.1783625730994152,
+      "size": 342,
+      "sum": 61
+    },
+    {
+      "Month": "Sep",
+      "mean": 0.20380434782608695,
+      "size": 368,
+      "sum": 75
+    },
+    {
+      "Month": "Oct",
+      "mean": 0.22072072072072071,
+      "size": 444,
+      "sum": 98
+    },
+    {
+      "Month": "Nov",
+      "mean": 0.2483050847457627,
+      "size": 2360,
+      "sum": 586
+    },
+    {
+      "Month": "Dec",
+      "mean": 0.13227893601725377,
+      "size": 1391,
+      "sum": 184
+    }
+  ],
+  "audit": {
+    "duplicate_records": {
+      "excess_duplicate_rows": 125,
+      "duplicate_groups": 76,
+      "rows_in_duplicate_groups": 201,
+      "largest_group": 14,
+      "unique_predictor_groups": 12205,
+      "conflicting_target_groups": 0,
+      "original_test_overlap_rows": 29,
+      "original_overlap_groups": 22,
+      "overlap_purchases": 0
+    },
+    "grouped_split": {
+      "train_rows": 9861,
+      "test_rows": 2469,
+      "train_purchases": 1526,
+      "test_purchases": 382,
+      "train_groups": 9764,
+      "test_groups": 2441,
+      "overlap_groups": 0
+    },
+    "sensitivity_metrics": [
+      {
+        "Model": "KNN",
+        "CV_F1": 0.4893824194247641,
+        "CV_SD": 0.01556723026461772,
+        "Accuracy": 0.8617193836171938,
+        "Precision": 0.5791505791505791,
+        "Recall": 0.39267015706806285,
+        "F1": 0.46801872074882994,
+        "ROC_AUC": 0.7317331752268593,
+        "Experiment": "A: original",
+        "TN": 1975,
+        "FP": 109,
+        "FN": 232,
+        "TP": 150
+      },
+      {
+        "Model": "Decision Tree",
+        "CV_F1": 0.6463689646521406,
+        "CV_SD": 0.03196385569677946,
+        "Accuracy": 0.8994322789943228,
+        "Precision": 0.710691823899371,
+        "Recall": 0.5916230366492147,
+        "F1": 0.6457142857142857,
+        "ROC_AUC": 0.9177653726723679,
+        "Experiment": "A: original",
+        "TN": 1992,
+        "FP": 92,
+        "FN": 156,
+        "TP": 226
+      },
+      {
+        "Model": "KNN",
+        "CV_F1": 0.2364960860070561,
+        "CV_SD": 0.03310160058397743,
+        "Accuracy": 0.8065693430656934,
+        "Precision": 0.29957805907172996,
+        "Recall": 0.18586387434554974,
+        "F1": 0.2294022617124394,
+        "ROC_AUC": 0.6266166554451267,
+        "Experiment": "B: no PageValues",
+        "TN": 1918,
+        "FP": 166,
+        "FN": 311,
+        "TP": 71
+      },
+      {
+        "Model": "Decision Tree",
+        "CV_F1": 0.29076314472552917,
+        "CV_SD": 0.018332933911817232,
+        "Accuracy": 0.7716950527169505,
+        "Precision": 0.289044289044289,
+        "Recall": 0.32460732984293195,
+        "F1": 0.30579531442663377,
+        "ROC_AUC": 0.5891270814281838,
+        "Experiment": "B: no PageValues",
+        "TN": 1779,
+        "FP": 305,
+        "FN": 258,
+        "TP": 124
+      },
+      {
+        "Model": "KNN",
+        "CV_F1": 0.48185746385153533,
+        "CV_SD": 0.017579059892179567,
+        "Accuracy": 0.8768732280275415,
+        "Precision": 0.6822429906542056,
+        "Recall": 0.38219895287958117,
+        "F1": 0.4899328859060403,
+        "ROC_AUC": 0.8219581703740683,
+        "Experiment": "C: grouped records",
+        "TN": 2019,
+        "FP": 68,
+        "FN": 236,
+        "TP": 146
+      },
+      {
+        "Model": "Decision Tree",
+        "CV_F1": 0.6491859509276832,
+        "CV_SD": 0.026582027320620847,
+        "Accuracy": 0.903199675982179,
+        "Precision": 0.7060518731988472,
+        "Recall": 0.6413612565445026,
+        "F1": 0.6721536351165981,
+        "ROC_AUC": 0.923513046357782,
+        "Experiment": "C: grouped records",
+        "TN": 1985,
+        "FP": 102,
+        "FN": 137,
+        "TP": 245
+      }
+    ],
+    "best_parameters": {
+      "B: no PageValues": {
+        "KNN": {
+          "n_neighbors": 3
+        },
+        "Decision Tree": {
+          "max_depth": null,
+          "min_samples_leaf": 1
+        }
+      },
+      "C: grouped records": {
+        "KNN": {
+          "n_neighbors": 7
+        },
+        "Decision Tree": {
+          "max_depth": 5,
+          "min_samples_leaf": 1
+        }
+      }
+    },
+    "preferred_by_cv": {
+      "B: no PageValues": "Decision Tree",
+      "C: grouped records": "Decision Tree"
+    },
+    "original_overlap_diagnostic": [
+      {
+        "Model": "KNN",
+        "remaining_test_rows": 2437,
+        "remaining_test_purchases": 382,
+        "F1_without_matched_test_rows": 0.46801872074882994,
+        "Accuracy_without_matched_test_rows": 0.8600738613048831
+      },
+      {
+        "Model": "Decision Tree",
+        "remaining_test_rows": 2437,
+        "remaining_test_purchases": 382,
+        "F1_without_matched_test_rows": 0.6457142857142857,
+        "Accuracy_without_matched_test_rows": 0.8982355354944604
+      }
+    ],
+    "pagevalues_zero_profile": {
+      "purchases_zero": 370,
+      "nonpurchases_positive": 1192
+    },
+    "recommendation": "Retain A as a qualified offline benchmark. For pre-purchase use, exclude PageValues unless historical-only construction and prediction-time availability are documented; also audit remaining full-session features."
+  }
+}
