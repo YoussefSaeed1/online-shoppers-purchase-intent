@@ -1,0 +1,33 @@
+Experiment,Model,params,mean_train_score,mean_test_score,std_test_score,rank_test_score
+B: no PageValues,KNN,{'model__n_neighbors': 3},0.5550728696071958,0.2364960860070561,0.03310160058397743,1
+B: no PageValues,KNN,{'model__n_neighbors': 5},0.39162588117810115,0.20443381414753717,0.03589127326642005,2
+B: no PageValues,KNN,{'model__n_neighbors': 7},0.3026150699230681,0.1723557356189711,0.049175297508976354,3
+B: no PageValues,KNN,{'model__n_neighbors': 11},0.20900090557365947,0.13216830981499822,0.03669611195132887,4
+B: no PageValues,Decision Tree,"{'model__max_depth': 3, 'model__min_samples_leaf': 1}",0.08400620794223397,0.06908059491308131,0.08476401743446278,10
+B: no PageValues,Decision Tree,"{'model__max_depth': 3, 'model__min_samples_leaf': 5}",0.08400620794223397,0.06908059491308131,0.08476401743446278,10
+B: no PageValues,Decision Tree,"{'model__max_depth': 3, 'model__min_samples_leaf': 20}",0.08400620794223397,0.06908059491308131,0.08476401743446278,10
+B: no PageValues,Decision Tree,"{'model__max_depth': 5, 'model__min_samples_leaf': 1}",0.2369436824980466,0.17030907073935558,0.046117867815583226,8
+B: no PageValues,Decision Tree,"{'model__max_depth': 5, 'model__min_samples_leaf': 5}",0.23406252138773528,0.17114347038554759,0.04374042391957239,7
+B: no PageValues,Decision Tree,"{'model__max_depth': 5, 'model__min_samples_leaf': 20}",0.20487276077987898,0.15746415973425068,0.034650876431578256,9
+B: no PageValues,Decision Tree,"{'model__max_depth': 7, 'model__min_samples_leaf': 1}",0.34193604229778296,0.20012948219791898,0.029738129851263433,5
+B: no PageValues,Decision Tree,"{'model__max_depth': 7, 'model__min_samples_leaf': 5}",0.33103799306245624,0.20326314991056296,0.02497208984392681,4
+B: no PageValues,Decision Tree,"{'model__max_depth': 7, 'model__min_samples_leaf': 20}",0.27417936594017533,0.18772482301757215,0.017798350911257546,6
+B: no PageValues,Decision Tree,"{'model__max_depth': None, 'model__min_samples_leaf': 1}",1.0,0.29076314472552917,0.018332933911817232,1
+B: no PageValues,Decision Tree,"{'model__max_depth': None, 'model__min_samples_leaf': 5}",0.691785096589129,0.2693677561029652,0.016850417844566465,2
+B: no PageValues,Decision Tree,"{'model__max_depth': None, 'model__min_samples_leaf': 20}",0.3765889045908625,0.20729104801202256,0.023192302607455726,3
+C: grouped records,KNN,{'model__n_neighbors': 3},0.6872261692268299,0.47462327038523655,0.02043642950869309,3
+C: grouped records,KNN,{'model__n_neighbors': 5},0.594094178421491,0.479464355157467,0.027157204912045946,2
+C: grouped records,KNN,{'model__n_neighbors': 7},0.5586920983982244,0.48185746385153533,0.017579059892179567,1
+C: grouped records,KNN,{'model__n_neighbors': 11},0.5131856562178336,0.46140928114367463,0.026984216506494088,4
+C: grouped records,Decision Tree,"{'model__max_depth': 3, 'model__min_samples_leaf': 1}",0.6406590261822187,0.6290423359611056,0.04644484126914162,7
+C: grouped records,Decision Tree,"{'model__max_depth': 3, 'model__min_samples_leaf': 5}",0.6406590261822187,0.6290423359611056,0.04644484126914162,7
+C: grouped records,Decision Tree,"{'model__max_depth': 3, 'model__min_samples_leaf': 20}",0.6406590261822187,0.6290423359611056,0.04644484126914162,7
+C: grouped records,Decision Tree,"{'model__max_depth': 5, 'model__min_samples_leaf': 1}",0.6861083232417865,0.6491859509276832,0.026582027320620847,1
+C: grouped records,Decision Tree,"{'model__max_depth': 5, 'model__min_samples_leaf': 5}",0.6820109807416811,0.6468101207354751,0.02242624617333174,3
+C: grouped records,Decision Tree,"{'model__max_depth': 5, 'model__min_samples_leaf': 20}",0.6727619337159662,0.6487995914576293,0.02673229547585383,2
+C: grouped records,Decision Tree,"{'model__max_depth': 7, 'model__min_samples_leaf': 1}",0.7376230663128679,0.6304728089532241,0.01619386702548401,6
+C: grouped records,Decision Tree,"{'model__max_depth': 7, 'model__min_samples_leaf': 5}",0.7248846066109083,0.6316547950889384,0.02742950298073537,5
+C: grouped records,Decision Tree,"{'model__max_depth': 7, 'model__min_samples_leaf': 20}",0.6979931014182459,0.6428368850956507,0.026363353304919592,4
+C: grouped records,Decision Tree,"{'model__max_depth': None, 'model__min_samples_leaf': 1}",1.0,0.564555579776757,0.028214010494738137,12
+C: grouped records,Decision Tree,"{'model__max_depth': None, 'model__min_samples_leaf': 5}",0.8284537230722548,0.5796512914605543,0.022949992356806503,11
+C: grouped records,Decision Tree,"{'model__max_depth': None, 'model__min_samples_leaf': 20}",0.7112013313297609,0.6238016991083387,0.019786371735882734,10
