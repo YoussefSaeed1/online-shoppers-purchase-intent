@@ -95,11 +95,11 @@ const lab={PageValues:['Page value',v=>v.toFixed(v<.1?2:1)],ProductRelated:['Pro
 function cat(n){const f=C[n[2]];return f==='Month'?months[n[3]]:f==='VisitorType'?vis[n[3]]+' visitor':(f==='Region'?'Region ':'System ')+n[3]}
 const step=(n,r)=>typeof n[3]==='string'?(r?'':'Not ')+cat(n):lab[C[n[2]]][0]+(r?' above ':' up to ')+lab[C[n[2]]][1](n[3]);
 const fill=(el,col)=>{el.style.setProperty('--p',100*(el.value-el.min)/(el.max-el.min)+'%');if(col)el.style.setProperty('--c',col)};
-function draw(){me=walk(A,x);const l=A[me.leaf];S.forEach(([k,,,,,f])=>{const v=x[ix(k)];$(k).value=v;fill($(k),me.buy?'var(--buy)':'var(--no)');$('o_'+k).textContent=f(v)});['Month','VisitorType'].forEach(k=>$(k).value=x[ix(k)]);
+function draw(){const was=me&&me.leaf;me=walk(A,x);const l=A[me.leaf];S.forEach(([k,,,,,f])=>{const v=x[ix(k)];$(k).value=v;fill($(k),me.buy?'var(--buy)':'var(--no)');$('o_'+k).textContent=f(v)});['Month','VisitorType'].forEach(k=>$(k).value=x[ix(k)]);
 $('vd').className='verdict'+(me.buy?' y':'');$('call').textContent=me.buy?'Will buy':'Won’t buy';
 $('why').textContent=`${fmt(l[1])} of the ${fmt(l[0])} training sessions on this path bought (${me.share&&me.share<.01?'under 1':Math.round(me.share*100)}%).`;
 $('truth').textContent=truth===null?'Your own session. Anything not shown stays typical.':(truth?'Real outcome: bought. ':'Real outcome: didn’t buy. ')+(!!truth===me.buy?'The tree was right.':'The tree was wrong.');
-$('path').innerHTML='<li class="t">This session:</li>'+me.p.slice(1).map((i,j)=>{const n=A[me.p[j]];return`<li>${step(n,n[5]===i)}</li>`}).join('');mk=0}
+$('path').innerHTML='<li class="t">This session:</li>'+me.p.slice(1).map((i,j)=>{const n=A[me.p[j]];return`<li>${step(n,n[5]===i)}</li>`}).join('');if(was!==me.leaf)mk=0}
 const unpress=()=>all('[data-s]').forEach(b=>b.setAttribute('aria-pressed',false));
 function edit(k,v){x=x.slice();x[ix(k)]=v;truth=null;unpress();draw()}
 S.forEach(([k])=>$(k).addEventListener('input',e=>edit(k,+e.target.value)));['Month','VisitorType'].forEach(k=>$(k).addEventListener('change',e=>edit(k,e.target.value)));
