@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08262a">
+<title>Purchase Intent: will this visitor buy?</title>
+<meta property="og:title" content="Will this visitor buy?"><meta property="og:description" content="2,466 real shopping sessions, sorted by one decision tree."><meta property="og:type" content="website"><meta property="og:image" content="https://online-purchase-intent.vercel.app/cover.jpg"><meta property="og:url" content="https://online-purchase-intent.vercel.app/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23051b1f'/%3E%3Cpath d='M12 4v3C12 12 6 10 6 16M12 7c0 5 6 3 6 9' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='6' cy='18' r='2.4' fill='%2394a3b8'/%3E%3Ccircle cx='18' cy='18' r='2.4' fill='%23f59e0b'/%3E%3C/svg%3E">
+<meta name="description" content="Watch 2,466 real shopping sessions run through a decision tree, change one yourself, compare models and score your own file.">
+<style>
+@font-face{font-family:SG;src:url(schibsted-grotesk.woff2) format("woff2");font-weight:400 900}
+:root{--bg:#08262a;--deep:#051b1f;--panel:#0d363a;--line:#1d4c50;--ink:#f3f8f8;--soft:#a6c0c3;--buy:#f59e0b;--no:#94a3b8;--tree:#2fc4b2;--knn:#6b9bff;--bad:#ff8f8f}
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 SG,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-underline-offset:3px}p,h1,h2,h3{margin:0}p{max-width:68ch}.soft{color:var(--soft)}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:4px}
+.top{display:flex;align-items:center;gap:28px;padding:0 24px;height:60px;border-bottom:1px solid var(--line);background:var(--deep);flex:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+nav{display:flex;height:100%}nav button{all:unset;cursor:pointer;padding:0 15px;display:flex;align-items:center;color:var(--soft);font-weight:600;border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}
+nav button:hover{color:#fff}nav button[aria-current=page]{color:#fff;border-bottom-color:var(--tree)}nav button:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.top>a{margin-left:auto;color:var(--soft);font-size:14px;white-space:nowrap}
+main{flex:1;display:flex;flex-direction:column;min-height:0}
+.btn{font:650 15px SG,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid #3b7478;border-radius:6px;padding:9px 14px;cursor:pointer}
+.btn:hover{border-color:#fff}.btn.main{background:var(--tree);border-color:var(--tree);color:#04201f}.btn.main:hover{background:#5bd9ca}.btn[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--bg)}
+/* live */
+#live{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 350px;min-height:700px}
+.stage{position:relative;min-width:0;overflow:hidden;background:radial-gradient(90% 70% at 50% 0,#0f474a 0,#08262a 70%)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.head{position:absolute;left:28px;top:24px;right:28px;display:flex;justify-content:space-between;gap:20px;pointer-events:none;align-items:start}
+.head button{pointer-events:auto}h1{font-size:clamp(30px,3.3vw,50px);line-height:1;font-weight:800;letter-spacing:-.035em;max-width:9.5ch}
+.key{display:flex;gap:16px;margin-top:14px;font-size:14px;color:var(--soft)}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.score{text-align:right}.score .btn{margin-top:12px}.nums{display:flex;gap:26px;justify-content:flex-end}.nums div{font-size:13.5px;color:var(--soft);line-height:1.3}.nums b{display:block;font-size:32px;line-height:1.05;font-weight:750;color:#fff;letter-spacing:-.02em}
+#tip{position:absolute;pointer-events:none;background:#fff;color:#06262a;padding:9px 12px;border-radius:6px;font-size:13.5px;line-height:1.4;width:220px;z-index:3}
+.panel{background:var(--deep);border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column}
+.verdict{border-radius:8px;padding:16px 18px;background:#2b4650;transition:background .25s}.verdict.y{background:var(--buy);color:#1b1403}
+.verdict b{display:block;font-size:36px;line-height:1.05;font-weight:800;letter-spacing:-.03em}.verdict span{display:block;margin-top:5px;font-size:14px;line-height:1.4}
+.truth{font-size:14px;margin-top:10px;font-weight:600}
+.row{margin-top:10px}.row label{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}.row output{color:#fff;font-weight:650}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;margin:1px 0 0;background:transparent;display:block;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c,#fff) var(--p,50%),#24575b var(--p,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#24575b}input[type=range]::-moz-range-progress{height:4px;background:var(--c,#fff)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;margin-top:-7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{display:block}select{width:100%;font:600 15px SG,sans-serif;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:3px}
+.real{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.real .btn{padding:8px 6px;font-size:14px}
+.panel h2{font-size:15px;font-weight:650;margin-top:16px}
+.path{position:absolute;left:28px;right:28px;bottom:18px;display:flex;flex-wrap:wrap;gap:6px;font-size:13.5px;margin:0;padding:0;list-style:none}.path li{background:#fff;color:#06262a;font-weight:600;border-radius:4px;padding:3px 9px}.path li.t{background:none;color:var(--soft);padding-left:0}
+/* pages */
+.page{width:100%;max-width:1200px;margin:0 auto;padding:44px 28px 60px}.page h2{font-size:clamp(28px,3.4vw,44px);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:22ch;margin-bottom:12px;text-wrap:balance}.page h3{font-size:18px;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:34px;align-items:start}
+.thr{margin-top:30px;background:var(--panel);border-radius:8px;padding:18px 22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center}.thr output{font-size:30px;font-weight:750}
+table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:11px 0 11px 16px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}thead th{color:var(--soft);font-weight:600;font-size:14px}tbody th{font-weight:500}td{font-size:18px;font-weight:650}td.w{color:var(--tree)}
+.waf{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:14px 0 10px}.waf i{aspect-ratio:1;border-radius:50%;background:#24575b}.waf i.f{background:var(--buy)}.big{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.hb{margin-top:16px}.hb span{display:flex;justify-content:space-between}.hb div{height:12px;border-radius:0 3px 3px 0;margin-top:5px;background:var(--tree)}
+.note{margin-top:40px;border-top:1px solid var(--line);padding-top:22px;font-size:17px}
+.drop{margin-top:30px;border:2px dashed #3b7478;border-radius:8px;padding:34px;text-align:center}.drop.over{border-color:var(--tree);background:var(--panel)}.drop p{margin:0 auto 16px}.drop .btn{margin:4px}
+.sum{display:flex;gap:44px;flex-wrap:wrap;margin:32px 0 18px;align-items:end}.sum b{display:block;font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.03em}.sum .btn{margin-left:auto}
+.tbl{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:8px}.tbl th,.tbl td{padding:9px 16px!important;font-size:14.5px;font-weight:500;white-space:nowrap}.tbl thead th{position:sticky;top:0;background:var(--panel)}.pill{border-radius:4px;padding:2px 8px;font-weight:650;background:#2b4650}.pill.y{background:var(--buy);color:#1b1403}
+#err{color:var(--bad);margin-top:14px;font-weight:600}
+footer{padding:14px 28px;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft);display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}footer p{max-width:none}
+@media(max-width:900px){.top{height:auto;flex-wrap:wrap;gap:0 16px;padding:12px 14px 0}nav{order:3;width:100%;overflow-x:auto;height:44px;margin:0 -4px}nav{justify-content:space-between}nav button{padding:0 4px;font-size:13.5px}#live{grid-template-columns:minmax(0,1fr)}.stage{height:640px}.head{left:14px;right:14px;top:18px;flex-direction:column;gap:14px}.score{text-align:left;width:100%}.nums{justify-content:flex-start;gap:20px}.nums b{font-size:25px}h1{max-width:none}.key{margin-top:8px}.path{left:14px;right:14px;bottom:12px;font-size:12.5px;gap:4px}.path li{padding:2px 7px}.panel{border-left:0;padding:16px 14px}.page{padding:30px 14px 48px}.grid{grid-template-columns:minmax(0,1fr);gap:36px}.thr{grid-template-columns:1fr auto;padding:16px}.thr input{grid-column:1/-1;grid-row:2}.drop{padding:24px 14px}.sum{gap:22px}.sum .btn{margin-left:0}.waf{gap:4px}footer{padding:14px}td{font-size:16px}th,td{padding-left:8px}}
+</style></head><body>
+<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4C12 12 5 10 5 17M12 7c0 5 7 3 7 10" /><circle cx="5" cy="19.500" r="2.300" fill="#94a3b8" stroke="none"/><circle cx="19" cy="19.500" r="2.300" fill="#f59e0b" stroke="none"/></svg>Purchase Intent</div>
+<nav aria-label="Main"><button data-v="live">Live tree</button><button data-v="models">Compare models</button><button data-v="signal">The one signal</button><button data-v="file">Score a file</button></nav><a href="https://github.com/YoussefSaeed1/online-shoppers-purchase-intent">Code and report</a></div>
+<main>
+<div id="live"><div class="stage" id="stage"><canvas id="cv" role="img" aria-label="Decision tree with 2,466 test sessions sorted into its leaves"></canvas>
+<div class="head"><div><h1>Will this visitor buy?</h1><div class="key"><span><i style="background:var(--buy)"></i>Bought</span><span><i style="background:var(--no)"></i>Didn’t buy</span></div></div>
+<div class="score"><div class="nums"><div><b id="c0">0</b>sessions</div><div><b id="c1">0</b>buyers caught</div><div><b id="c2">0</b>missed</div><div><b id="c3">0</b>false alarms</div></div><button class="btn" id="run">Run again</button></div></div>
+<ol class="path" id="path" aria-label="This session's path"></ol><div id="tip" hidden></div></div>
+<aside class="panel"><div class="verdict" id="vd" aria-live="polite"><b id="call"></b><span id="why"></span></div><p class="truth" id="truth"></p>
+<h2>Change the session</h2><div id="ctl"></div><h2>Or load a real one</h2><div class="real"><button class="btn" data-s="tp">Buyer caught</button><button class="btn" data-s="fn">Buyer missed</button><button class="btn" data-s="fp">False alarm</button><button class="btn" data-s="r">Random</button></div></aside></div>
+<div class="page" id="models" hidden><h2>The decision tree beats KNN</h2><p class="soft">Both models scored the same 2,466 held-out sessions. Move the cut-off to see what each one gains and loses. The project used 0.50.</p>
+<div class="thr"><label for="th">Call it a buyer when the score is above</label><input id="th" type="range" min="0" max="0.95" step="0.01" value="0.5"><output id="tho" for="th"></output></div>
+<div class="grid"><div><table><thead><tr><th></th><th style="color:var(--tree)">Decision tree</th><th style="color:#8db2ff">KNN</th></tr></thead><tbody id="mt"></tbody></table><p class="soft" id="mn" style="margin-top:18px"></p></div>
+<div><h3>Buyers found against false alarms</h3><div id="roc"></div></div></div></div>
+<div class="page" id="signal" hidden><h2>One field does most of the work</h2><p class="soft">Page value is the average value Google Analytics gives the pages a visitor saw. Sessions where it is above zero end in a purchase far more often.</p>
+<div class="grid"><div><h3>Page value above zero</h3><div class="waf" data-n="56"></div><div class="big">56%</div><p class="soft">bought: 1,538 of 2,730 sessions</p></div><div><h3>Page value of zero</h3><div class="waf" data-n="4"></div><div class="big">4%</div><p class="soft">bought: 370 of 9,600 sessions</p></div>
+<div><h3>What the tree relies on</h3><div class="hb" id="imp"></div></div><div><h3>Without it, the tree loses most of its skill</h3><table style="margin-top:8px"><thead><tr><th>Test sessions</th><th>With it</th><th>Without it</th></tr></thead><tbody><tr><th>F1</th><td>0.65</td><td>0.31</td></tr><tr><th>Buyers found</th><td>226</td><td>124</td></tr><tr><th>False alarms</th><td>92</td><td>305</td></tr><tr><th>ROC-AUC</th><td>0.92</td><td>0.59</td></tr></tbody></table><p class="soft" style="margin-top:12px">The tree was retrained and retuned without the field.</p></div></div>
+<p class="note">Page value is tied to transactions, and the dataset doesn’t say whether it is known before the purchase. Until that is confirmed, read this as a study of finished sessions. It isn’t ready to target live shoppers.</p></div>
+<div class="page" id="file" hidden><h2>Score a file of sessions</h2><p class="soft">Use a CSV with the same 17 columns as the UCI dataset. It is read in your browser and never uploaded.</p>
+<div class="drop" id="drop"><p>Drop a CSV here</p><button class="btn main" id="pick">Choose a file</button><button class="btn" id="sample">Try 300 test sessions</button><input type="file" id="fi" accept=".csv,text/csv" hidden></div><p id="err" role="alert"></p><div id="res"></div></div>
+</main>
+<footer><p>Built by <a href="https://youssefsaeed-portfolio.vercel.app">Youssef Saeed</a></p><p>Data: <a href="https://doi.org/10.24432/C5F88Q">Online Shoppers Purchasing Intention Dataset</a>, Sakar and Kastro (2018), CC BY 4.0</p></footer>
+<script src="model.js"></script>
+<script>
+const M=MODEL;
+const A=M.A,T=M.T,C=M.cols,ix=n=>C.indexOf(n),$=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],fmt=n=>n.toLocaleString('en-US');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function walk(N,x){let i=0,p=[0];while(N[i].length>2){const n=N[i],v=x[n[2]],r=typeof n[3]==='string'?String(v)===n[3]:Math.fround(v)>n[3];i=n[r?5:4];p.push(i)}const l=N[i];return{p,leaf:i,share:l[1]/l[0],buy:l[1]/l[0]>.5}}
+const R=T.map(t=>walk(A,t));
+/* ---------- controls */
+const months={Feb:'February',Mar:'March',May:'May',June:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'},vis={Returning_Visitor:'Returning',New_Visitor:'New',Other:'Other'};
+const pct=v=>(v*100).toFixed(1)+'%',min=v=>{const m=v/60;return(m<10?m.toFixed(1):Math.round(m))+' min'};
+const S=[['PageValues','Page value',0,60,.1,v=>v.toFixed(1)],['ProductRelated','Product pages viewed',0,150,1,String],['ProductRelated_Duration','Time on product pages',0,7200,30,min],['BounceRates','Bounce rate',0,.2,.001,pct],['ExitRates','Exit rate',0,.2,.001,pct],['Administrative','Account pages viewed',0,20,1,String]];
+const base={Administrative:1,Administrative_Duration:8,Informational:0,Informational_Duration:0,ProductRelated:18,ProductRelated_Duration:600,BounceRates:0,ExitRates:.025,PageValues:30,SpecialDay:0,Month:'Nov',OperatingSystems:2,Browser:2,Region:1,TrafficType:2,VisitorType:'Returning_Visitor',Weekend:'False'};
+let x=C.map(c=>base[c]),truth=null,me=null;
+const opt=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('ctl').innerHTML=S.map(([k,l,a,b,s])=>`<div class="row"><label for="${k}">${l}<output id="o_${k}"></output></label><input type="range" id="${k}" min="${a}" max="${b}" step="${s}"></div>`).join('')+`<div class="row two"><label for="Month">Month<select id="Month">${opt(months)}</select></label><label for="VisitorType">Visitor<select id="VisitorType">${opt(vis)}</select></label></div>`;
+const lab={PageValues:['Page value',v=>v.toFixed(v<.1?2:1)],ProductRelated:['Product pages',v=>Math.floor(v)],ProductRelated_Duration:['Product time',min],BounceRates:['Bounce rate',v=>(v*100).toFixed(2)+'%'],ExitRates:['Exit rate',pct],Administrative:['Account pages',v=>Math.floor(v)],Administrative_Duration:['Account time',v=>Math.round(v)+' sec']};
+function cat(n){const f=C[n[2]];return f==='Month'?months[n[3]]:f==='VisitorType'?vis[n[3]]+' visitor':(f==='Region'?'Region ':'System ')+n[3]}
+const step=(n,r)=>typeof n[3]==='string'?(r?'':'Not ')+cat(n):lab[C[n[2]]][0]+(r?' above ':' up to ')+lab[C[n[2]]][1](n[3]);
+const fill=(el,col)=>{el.style.setProperty('--p',100*(el.value-el.min)/(el.max-el.min)+'%');if(col)el.style.setProperty('--c',col)};
+function draw(){me=walk(A,x);const l=A[me.leaf];S.forEach(([k,,,,,f])=>{const v=x[ix(k)];$(k).value=v;fill($(k),me.buy?'var(--buy)':'var(--no)');$('o_'+k).textContent=f(v)});['Month','VisitorType'].forEach(k=>$(k).value=x[ix(k)]);
+$('vd').className='verdict'+(me.buy?' y':'');$('call').textContent=me.buy?'Will buy':'Won’t buy';
+$('why').textContent=`${fmt(l[1])} of the ${fmt(l[0])} training sessions on this path bought (${me.share&&me.share<.01?'under 1':Math.round(me.share*100)}%).`;
+$('truth').textContent=truth===null?'Your own session. Anything not shown stays typical.':(truth?'Real outcome: bought. ':'Real outcome: didn’t buy. ')+(!!truth===me.buy?'The tree was right.':'The tree was wrong.');
+$('path').innerHTML='<li class="t">This session:</li>'+me.p.slice(1).map((i,j)=>{const n=A[me.p[j]];return`<li>${step(n,n[5]===i)}</li>`}).join('');mk=0}
+const unpress=()=>all('[data-s]').forEach(b=>b.setAttribute('aria-pressed',false));
+function edit(k,v){x=x.slice();x[ix(k)]=v;truth=null;unpress();draw()}
+S.forEach(([k])=>$(k).addEventListener('input',e=>edit(k,+e.target.value)));['Month','VisitorType'].forEach(k=>$(k).addEventListener('change',e=>edit(k,e.target.value)));
+const pool={tp:[],fn:[],fp:[],r:[]};R.forEach((r,i)=>{const y=T[i][17];pool.r.push(i);if(y)pool[r.buy?'tp':'fn'].push(i);else if(r.buy)pool.fp.push(i)});
+function load(s){const q=pool[s],t=T[q[Math.random()*q.length|0]];x=t.slice(0,17);truth=t[17];all('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));draw()}
+all('[data-s]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.s)));
+/* ---------- live tree */
+const cv=$('cv'),g=cv.getContext('2d'),leaves=[],depth=[];(function f(i,d){depth[i]=d;const n=A[i];if(n.length>2){f(n[4],d+1);f(n[5],d+1)}else leaves.push(i)})(0,0);
+const cnt={},seen={};T.forEach((t,i)=>{const c=cnt[R[i].leaf]??=[0,0];c[t[17]]++});
+let W,H,D,px=[],py=[],lw={},per={},pit,poly={},still,sg,parts=[],t0=0,mk=0,done=0,landed=[0,0,0,0],base2,labels=[];
+const bw=n=>Math.max(1.3,Math.sqrt(n/9864)*(W<600?16:34));
+function layout(){const b=$('stage').getBoundingClientRect();if(!b.width)return;W=b.width;H=b.height;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;
+const small=W<600,m=small?12:30,gap=small?2.5:9;pit=small?2.05:Math.min(4.6,W/215);
+const top=small?208:Math.max(120,H*.17),row0=small?400:H*.655;const wt=leaves.map(i=>Math.sqrt((cnt[i]?.[0]||0)+(cnt[i]?.[1]||0)+4)),sw=wt.reduce((a,b)=>a+b),av=W-2*m-gap*(leaves.length-1);let X=m;
+leaves.forEach((i,j)=>{lw[i]=av*wt[j]/sw;per[i]=Math.max(2,Math.floor(lw[i]/pit));px[i]=X+lw[i]/2;X+=lw[i]+gap});const deep=Math.max(...leaves.map(i=>Math.ceil(((cnt[i]?.[0]||0)+(cnt[i]?.[1]||0))/per[i]))),row=small?row0:Math.max(top+230,Math.min(row0,H-78-pit*deep));leaves.forEach(i=>py[i]=row);
+(function f(i){const n=A[i];if(n.length>2){f(n[4]);f(n[5]);px[i]=(px[n[4]]+px[n[5]])/2;py[i]=top+(row-top)*depth[i]/5}})(0);
+if(!small)px[0]=Math.min(Math.max(px[0],W*.4),W*.55);
+for(const i of leaves){const p=[];let q=0;(function f(k){p.push(k);if(k===i)return true;const n=A[k];if(n.length>2&&(f(n[4])||f(n[5])))return true;p.pop();return false})(0);const o=[];for(let s=1;s<p.length;s++){const a=p[s-1],b=p[s],h=(py[b]-py[a])*.55;for(let u=0;u<16;u++){const t=u/16,v=1-t,c=v*v*v,d=3*v*v*t,e=3*v*t*t,z=t*t*t;o.push([(c+d)*px[a]+(e+z)*px[b],c*py[a]+d*(py[a]+h)+e*(py[b]-h)+z*py[b],bw(A[b][0])])}}o.push([px[i],py[i],lw[i]*.5]);poly[i]=o}
+// static tree
+base2=document.createElement('canvas');base2.width=cv.width;base2.height=cv.height;const s=base2.getContext('2d');s.scale(D,D);
+A.forEach((n,i)=>{if(n.length>2)for(const j of[n[4],n[5]]){curve(s,i,j);s.lineWidth=bw(A[j][0]);s.strokeStyle='rgba(47,196,178,.24)';s.stroke()}});
+for(const i of leaves){const b=A[i][1]/A[i][0]>.5;s.fillStyle=b?'#f59e0b':'#5f7480';s.fillRect(px[i]-lw[i]/2,row+6,lw[i],3)}
+still=document.createElement('canvas');still.width=cv.width;still.height=cv.height;sg=still.getContext('2d');sg.scale(D,D);
+const sl={};parts.forEach(p=>{const k=p.leaf,c=sl[k]??=[0,cnt[k][1]];const q=p.y?c[0]++:c[1]++;p.sx=px[k]-lw[k]/2+pit*(q%per[k]+.5)+(lw[k]-per[k]*pit)/2;p.sy=row+15+pit*Math.floor(q/per[k]);if(p.s)dot(sg,p.sx,p.sy,p.y)})
+$('stage').dataset.floor=Math.max(...parts.map(p=>p.sy))}
+function curve(c,i,j){const h=(py[j]-py[i])*.55;c.beginPath();c.moveTo(px[i],py[i]);c.bezierCurveTo(px[i],py[i]+h,px[j],py[j]-h,px[j],py[j])}
+function dot(c,X,Y,y){c.fillStyle=y?'#f59e0b':'#94a3b8';const r=pit*.41;c.beginPath();c.arc(X,Y,r,0,7);c.fill()}
+const SPAN=9000,FLY=2600;
+function start(now){const o=T.map((_,i)=>i);let sd=7;for(let i=o.length-1;i>0;i--){sd=(sd*16807)%2147483647;const j=sd%(i+1);[o[i],o[j]]=[o[j],o[i]]}
+parts=o.map((i,k)=>({leaf:R[i].leaf,y:T[i][17],b:R[i].buy,at:SPAN*Math.pow((k+Math.random()*30)/(o.length+30),.8),j:Math.random()-.5,s:0}));landed=[0,0,0,0];done=0;t0=now;layout();if(calm){parts.forEach(land);nums()}}
+function land(p){if(p.s)return;p.s=1;done++;landed[0]++;if(p.y)landed[p.b?1:2]++;else if(p.b)landed[3]++;dot(sg,p.sx,p.sy,p.y)}
+const nums=()=>landed.forEach((v,i)=>$('c'+i).textContent=fmt(v));
+let vw='live',hov=null;
+function frame(now){requestAnimationFrame(frame);if(vw!=='live'||!W||!poly[0]&&!leaves.length)return;const e=now-t0;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.drawImage(base2,0,0);g.drawImage(still,0,0);g.scale(D,D);
+if(done<parts.length){for(const p of parts){if(p.s)continue;const u=(e-p.at)/FLY;if(u<0)continue;if(u>=1){land(p);continue}const L=poly[p.leaf];let X,Y;if(u<.86){const f=u/.86*(L.length-1),i=f|0,r=f-i,a=L[i],b=L[Math.min(i+1,L.length-1)];X=a[0]+(b[0]-a[0])*r+p.j*(a[2]+(b[2]-a[2])*r)*.9;Y=a[1]+(b[1]-a[1])*r}else{const r=(u-.86)/.14,q=r*r;X=px[p.leaf]+p.j*lw[p.leaf]*.45;X+=(p.sx-X)*q;Y=py[p.leaf]+(p.sy-py[p.leaf])*q}
+g.fillStyle=p.y?'#ffb732':'#b4c0cf';g.beginPath();g.arc(X,Y,pit*.5,0,7);g.fill()}nums()}
+// my path
+if(me){mk=calm?1:Math.min(1,mk+.03);const col=me.buy?'#f59e0b':'#fff';g.lineCap='round';g.strokeStyle=col;g.lineWidth=W<600?2.5:4;const L=poly[me.leaf],m=Math.max(1,mk*(L.length-1)|0);g.shadowColor=col;g.shadowBlur=14;g.beginPath();g.moveTo(L[0][0],L[0][1]);for(let i=1;i<=m;i++)g.lineTo(L[i][0],L[i][1]);g.stroke();g.beginPath();g.fillStyle='#fff';g.arc(L[m][0],L[m][1],W<600?5:8,0,7);g.fill();g.shadowBlur=0;
+if(W>=600){g.font='650 13px SG';g.textBaseline='middle';const r=me.p;for(const i of [0,A[0][4],A[0][5]]){const n=A[i],t=typeof n[3]==='string'?cat(n)+'?':lab[C[n[2]]][0]+' above '+lab[C[n[2]]][1](n[3])+'?',w=g.measureText(t).width+16,X=px[i]-w/2,Y=py[i]-(i?26:22);g.fillStyle='#08262a';g.beginPath();g.roundRect(X,Y-12,w,24,4);g.fill();g.fillStyle=r.includes(i)?'#fff':'#a6c0c3';g.fillText(t,X+8,Y)}}}
+if(hov!==null){g.strokeStyle='#fff';g.lineWidth=1.5;g.strokeRect(px[hov]-lw[hov]/2-3,py[hov]+2,lw[hov]+6,20+pit*Math.ceil((cnt[hov][0]+cnt[hov][1])/per[hov]))}}
+$('stage').addEventListener('pointermove',e=>{const b=$('stage').getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top;hov=Y>py[leaves[0]]-14&&Y<H-60?leaves.find(i=>Math.abs(X-px[i])<lw[i]/2+3&&cnt[i])??null:null;const t=$('tip');t.hidden=hov===null;if(hov!==null){const c=cnt[hov],n=A[hov];t.innerHTML=`<strong>The tree says ${n[1]/n[0]>.5?'will buy':'won’t buy'}</strong><br>${c[0]+c[1]} test sessions landed here and ${c[1]} bought.`;t.style.left=Math.min(W-232,Math.max(10,X-110))+'px';t.style.top=py[hov]-86+'px'}});
+$('stage').addEventListener('pointerleave',()=>{hov=null;$('tip').hidden=true});
+$('run').onclick=()=>start(performance.now());let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(layout,80)});
+/* ---------- compare */
+const Y=T.map(t=>t[17]),P=Y.reduce((a,b)=>a+b),sc=[R.map(r=>r.share),M.K.map(k=>k/3)];
+const cm=(s,t)=>{let tp=0,fp=0;s.forEach((v,i)=>{if(v>t)Y[i]?tp++:fp++});return[tp,fp]};
+const curves=sc.map(s=>{const u=[...new Set(s)].sort((a,b)=>b-a);return[[0,0],...u.map(t=>cm(s,t-1e-9))]});
+const auc=curves.map(c=>{let a=0;for(let i=1;i<c.length;i++)a+=(c[i][1]-c[i-1][1])*(c[i][0]+c[i-1][0])/2;return a/P/(Y.length-P)});
+function models(){const t=+$('th').value;$('tho').textContent=t.toFixed(2);fill($('th'),'var(--tree)');const r=sc.map(s=>cm(s,t)),m=r.map(([a,b])=>({a,b,p:a+b?a/(a+b):0,r:a/P,f:a+b?2*a/(a+b+P):0}));
+const line=(n,k,f,lo)=>{const v=m.map(q=>q[k]),w=v[0]===v[1]?-1:(v[0]>v[1])!==!!lo?0:1;return`<tr><th scope="row">${n}</th>${v.map((q,i)=>`<td${w===i?' class="w"':''}>${f(q)}</td>`).join('')}</tr>`},d=v=>v.toFixed(2);
+$('mt').innerHTML=line('Buyers found, of 382','a',fmt)+line('False alarms','b',fmt,1)+line('Precision','p',d)+line('Recall','r',d)+line('F1','f',d)+`<tr><th scope="row">ROC-AUC, all cut-offs</th><td class="w">${d(auc[0])}</td><td>${d(auc[1])}</td></tr>`;
+$('mn').textContent='The better value in each row is in teal. KNN with three neighbours can only give four scores, so its results move in jumps.';
+const X=v=>44+v*440,Z=v=>416-v*390,ln=c=>c.map(([a,b])=>X(b/(Y.length-P)).toFixed(1)+','+Z(a/P).toFixed(1)).join(' ');
+$('roc').innerHTML=`<svg viewBox="0 0 500 460" style="width:100%;height:auto;display:block;margin-top:8px" role="img" aria-label="ROC curves: tree ${d(auc[0])}, KNN ${d(auc[1])}" font-family="SG" font-size="14" fill="#a6c0c3">${[0,.25,.5,.75,1].map(v=>`<path d="M44 ${Z(v)}H484" stroke="#1d4c50"/><text x="36" y="${Z(v)+5}" text-anchor="end">${v*100}</text><text x="${X(v)}" y="436" text-anchor="middle">${v*100}</text>`).join('')}<path d="M${X(0)} ${Z(0)}L${X(1)} ${Z(1)}" stroke="#3b7478" stroke-dasharray="4 5"/><polyline points="${ln(curves[1])}" fill="none" stroke="#6b9bff" stroke-width="3"/><polyline points="${ln(curves[0])}" fill="none" stroke="#2fc4b2" stroke-width="3.500"/>${r.map(([a,b],i)=>`<circle cx="${X(b/(Y.length-P))}" cy="${Z(a/P)}" r="8" fill="${i?'#6b9bff':'#2fc4b2'}" stroke="#fff" stroke-width="3"/>`).join('')}<text x="190" y="${Z(.82)}" fill="#2fc4b2" font-weight="700">Decision tree</text><text x="230" y="${Z(.6)}" fill="#8db2ff" font-weight="700">KNN</text><text x="264" y="457" text-anchor="middle">% of non-buyers flagged by mistake</text></svg><p class="soft" style="font-size:14px">Vertical axis: % of buyers found. The dots mark the cut-off you picked.</p>`}
+$('th').addEventListener('input',models);
+all('.waf').forEach(d=>d.innerHTML=Array.from({length:100},(_,i)=>`<i${i<+d.dataset.n?' class="f"':''}></i>`).join(''));
+$('imp').innerHTML=[['Page value',78.7],['Bounce rate',7.5],['Month',4.7],['Time on product pages',3.4],['Account pages',2.3]].map(([n,v],i)=>`<div style="all:unset;display:block;margin-bottom:12px"><span>${n}<strong>${v}%</strong></span><div style="width:${v}%;${i?'':'background:var(--buy)'}"></div></div>`).join('');
+/* ---------- file */
+function parse(t){const o=[];let r=[],c='',q=0;for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h==='"'){if(t[i+1]==='"'){c+='"';i++}else q=0}else c+=h}else if(h==='"')q=1;else if(h===','){r.push(c);c=''}else if(h==='\n'){r.push(c);o.push(r);r=[];c=''}else if(h!=='\r')c+=h}if(c||r.length){r.push(c);o.push(r)}return o.filter(r=>r.some(v=>v.trim()))}
+const CAT=['Month','VisitorType','Weekend'];let out=[];
+function score(text){$('err').textContent='';$('res').innerHTML='';const g=parse(text.replace(/^\ufeff/,''));if(g.length<2)return $('err').textContent='This file has no sessions in it. It needs a header row and at least one row below it.';
+const h=g[0].map(s=>s.trim()),mi=C.filter(c=>!h.includes(c));if(mi.length)return $('err').textContent=`This file is missing ${mi.length===1?'the column':'these columns'}: ${mi.join(', ')}. Add ${mi.length===1?'it':'them'} and choose the file again.`;
+const at=C.map(c=>h.indexOf(c)),bad=[];out=[];g.slice(1).forEach((r,i)=>{const s=C.map((c,j)=>{const v=(r[at[j]]??'').trim();return c==='Weekend'?(/^(true|1)$/i.test(v)?'True':'False'):CAT.includes(c)?v:v===''?NaN:+v});if(s.some(v=>v===''||Number.isNaN(v)))bad.push(i+2);else out.push({n:i+2,s,w:walk(A,s)})});
+if(!out.length)return $('err').textContent='No row could be scored. Check that every number column holds only numbers.';if(bad.length)$('err').textContent=`Skipped ${bad.length} row${bad.length>1?'s':''} with missing or non-numeric values (row ${bad.slice(0,5).join(', ')}${bad.length>5?' and more':''}).`;
+const b=out.filter(o=>o.w.buy).length,top=[...out].sort((a,b)=>b.w.share-a.w.share).slice(0,100),esc=v=>String(v).replace(/[&<>"]/g,m=>'&#'+m.charCodeAt()+';');
+$('res').innerHTML=`<div class="sum"><div><b>${fmt(out.length)}</b><span class="soft">sessions scored</span></div><div><b style="color:var(--buy)">${fmt(b)}</b><span class="soft">will buy</span></div><div><b>${(100*b/out.length).toFixed(1)}%</b><span class="soft">of the file</span></div><button class="btn main" id="dl">Download scores</button></div><div class="tbl" tabindex="0" role="region" aria-label="Scored sessions"><table><thead><tr><th>File row</th><th>Call</th><th>Score</th><th>Page value</th><th>Product pages</th><th>Bounce rate</th><th>Month</th><th>Visitor</th></tr></thead><tbody>${top.map(o=>{const v=k=>o.s[ix(k)];return`<tr><td>${o.n}</td><td><span class="pill${o.w.buy?' y':''}">${o.w.buy?'Will buy':'Won’t buy'}</span></td><td>${Math.round(o.w.share*100)}%</td><td>${v('PageValues').toFixed(1)}</td><td>${v('ProductRelated')}</td><td>${pct(v('BounceRates'))}</td><td>${esc(months[v('Month')]||v('Month'))}</td><td>${esc(vis[v('VisitorType')]||v('VisitorType'))}</td></tr>`}).join('')}</tbody></table></div><p class="soft" style="margin-top:10px">${out.length>100?'Showing the 100 highest scores. The download has every session.':'Highest scores first.'}</p>`;
+$('dl').onclick=()=>{const q=v=>{v=String(v);if(/^[=+@\t\r-]/.test(v)&&isNaN(v))v="'"+v;return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[...C,'Score','Prediction'].join(',')+'\n'+out.map(o=>[...o.s.map(q),o.w.share.toFixed(4),o.w.buy?'Will buy':'Will not buy'].join(',')).join('\n')],{type:'text/csv'}));a.download='scored_sessions.csv';a.click()}}
+const rd=f=>f&&f.text().then(score);$('pick').onclick=()=>$('fi').click();$('fi').onchange=e=>{rd(e.target.files[0]);e.target.value=''};
+$('sample').onclick=()=>score(C.join(',')+'\n'+T.slice(0,300).map(t=>t.slice(0,17).join(',')).join('\n'));
+const dz=$('drop');['dragover','dragenter'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>rd(e.dataTransfer.files[0]));
+/* ---------- views */
+function show(v){vw=v;['live','models','signal','file'].forEach(k=>$(k).hidden=k!==v);all('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(v==='live')layout();else scrollTo(0,0);if(v==='models')models()}
+all('nav button').forEach(b=>b.onclick=()=>{show(b.dataset.v);try{history.replaceState(0,'','#'+b.dataset.v)}catch(e){}});
+draw();const h0=location.hash.slice(1);show(['models','signal','file'].includes(h0)?h0:'live');document.fonts.ready.then(()=>{start(performance.now());requestAnimationFrame(frame)});
+</script></body></html>

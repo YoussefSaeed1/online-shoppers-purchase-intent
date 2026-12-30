@@ -4,6 +4,8 @@ K-Nearest Neighbours vs. Decision Tree classification on the UCI Online Shoppers
 
 **Headline result:** the Decision Tree clearly outperforms KNN (test F1 0.646 vs 0.468, ROC-AUC 0.918 vs 0.732), but most of its signal comes from `PageValues`, whose availability at prediction time is unverified. See the audit sections below.
 
+**[Try the live app](https://online-purchase-intent.vercel.app)**: watch the 2,466 test sessions run through the tree, change a session yourself, compare the two models at any cut-off, or score your own CSV. It is plain HTML and JavaScript in [`app/`](app), and `app/export_model.py` refits the tree and checks it against the published predictions.
+
 **Deliverables:** executable notebook, PDF report (`report/Final_Report.pdf`) and slide deck (`presentation/Presentation.pptx`).
 
 ## Dataset and provenance
@@ -87,6 +89,7 @@ Retain A as a clearly qualified **offline benchmark**. For pre-purchase use, exc
 
 ```text
 online-shoppers-purchase-intent/
+├── app/                          # web app and the script that exports the model for it
 ├── data/
 │   └── online_shoppers_intention.csv
 ├── notebooks/
@@ -131,4 +134,4 @@ The files in `outputs/` were exported from an earlier run of the same experiment
 
 The audited notebook was executed top to bottom in a fresh kernel and saved with all original and sensitivity outputs. Checks confirm the unchanged CSV hash, split assignments, no exact-group crossing in C's holdout/CV, positive-class probabilities, all metric recalculations and confusion matrices. The original experiment also matches an independently reconstructed fit. All 48 original/sensitivity CV candidate rows (16 per experiment across A/B/C) are traceable to their training scores. The sensitivity CV file contains B and C only (32 candidate rows); A remains in cv_results.csv.
 
-**Readiness: READY WITH MINOR NOTES.** No numerical or implementation blocker was found. Scientific qualifications remain: unknown feature timing, original identical-record overlap, split variation, single-year sampling, untested future/site transfer and observational associations. The report and slides include the sensitivity findings. No additional algorithms or deployment components were introduced.
+**Readiness: READY WITH MINOR NOTES.** No numerical or implementation blocker was found. Scientific qualifications remain: unknown feature timing, original identical-record overlap, split variation, single-year sampling, untested future/site transfer and observational associations. The report and slides include the sensitivity findings. No additional algorithms were introduced. The web app is an offline demonstration of the same tree, not a deployed predictor.
